@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#eef2ee"/>
+  <circle cx="200" cy="158" r="62" fill="#c6d6c9"/>
+  <path d="M200 236c-66 0-120 42-120 94v70h240v-70c0-52-54-94-120-94z" fill="#c6d6c9"/>
+  <text x="200" y="372" font-family="Lato,Verdana,sans-serif" font-size="19" fill="#7d8f80"
+        text-anchor="middle">your photo &#8594; assets/img/profile.jpg</text>
+</svg>

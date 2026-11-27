@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#f2f4f2"/>
+  <rect x="26" y="26" width="268" height="148" fill="none" stroke="#c6d6c9" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="160" y="106" font-family="Lato,Verdana,sans-serif" font-size="15" fill="#8ea292"
+        text-anchor="middle">teaser figure</text>
+</svg>
