@@ -1,111 +1,198 @@
-/* Jon Barron-style academic homepage: intro + photo, a left-ruled news feed,
-   expandable TL;DR + abstract per paper, and a Selected / All filter.
-   Change the two accent colours below to re-theme the whole page. */
+/* ---------------------------------------------------------------------------
+   Editorial academic homepage.
+   One narrow serif column on warm paper; publications hang off a year gutter.
+   Everything themeable lives in the :root block below.
+--------------------------------------------------------------------------- */
 
-:root {
-  --accent: #2e8b57;        /* green rules, active filter pill */
-  --accent-dark: #1a6b1a;   /* news dates */
-  --link: #1772d0;
-  --link-hover: #f09228;
+:root{
+  --ink:    #1c1a17;   /* headings, author name, emphasis */
+  --body:   #3a3734;   /* running text */
+  --muted:  #8a847c;   /* dates, venues, section labels */
+  --hair:   #e6e1d8;   /* rules and separators */
+  --hair2:  #f0ece4;   /* lighter separators between entries */
+  --accent: #a6472e;   /* links, active filter, TL;DR label */
+  --bg:     #fdfcfa;   /* page */
+  --measure: 672px;    /* column width — the whole page hangs off this */
 }
 
-body {
-  margin: 0;
-  background: #fff;
-  color: #222;
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+*{ box-sizing:border-box }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--body);
+  font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-size:17px;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 
-a { color: var(--link); text-decoration: none; }
-a:hover, a:focus { color: var(--link-hover); }
+.page{ max-width:var(--measure); margin:0 auto; padding:76px 26px 90px }
 
-.page { max-width: 880px; margin: 0 auto; padding: 0 16px; }
-section { padding: 0 2.5%; margin: 18px 0; }
-
-h2 { font-size: 22px; font-weight: 400; margin: 0; }
-
-/* ---- intro ---- */
-.intro { display: flex; gap: 5%; align-items: center; margin-top: 24px; }
-.intro-text { flex: 0 1 60%; }
-.intro-photo { flex: 0 1 35%; }
-.intro-photo img { width: 100%; border-radius: 16px; display: block; }
-.name { font-size: 32px; font-weight: 400; text-align: center; margin: 0 0 14px; }
-
-.social { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 12px; }
-.social a { display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; }
-.social .sep { color: #999; margin: 0 2px; user-select: none; }
-.icon { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
-
-/* ---- news: accent rule on the left, scrolls after a few items ---- */
-.news {
-  margin-top: 10px;
-  max-height: 240px;
-  overflow-y: auto;
-  border-left: 3px solid var(--accent);
-  padding-left: 16px;
+a{
+  color:var(--accent);
+  text-decoration:underline;
+  text-decoration-thickness:.5px;
+  text-underline-offset:2.5px;
+  text-decoration-color:rgba(166,71,46,.38);
 }
-.news-item { display: flex; gap: 12px; align-items: baseline; padding: 6px 0; }
-.news-item + .news-item { border-top: 1px solid #f0f0f0; }
-.news-date { min-width: 72px; flex-shrink: 0; white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
-.news-text { font-size: 13px; color: #333; }
+a:hover{ text-decoration-color:var(--accent) }
+a:focus-visible,
+button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px }
 
-/* ---- publications ---- */
-.pubs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.legend { font-size: 12px; color: #888; margin: 4px 0 0; }
+p{ margin:0 0 19px }
+strong{ color:var(--ink); font-weight:600 }
+::selection{ background:rgba(166,71,46,.16) }
 
-.filter { display: inline-flex; border: 1px solid #d0d7de; border-radius: 999px; overflow: hidden; }
-.filter button { font: inherit; font-size: 13px; padding: 4px 14px; border: 0; background: #fff; color: #444; cursor: pointer; }
-.filter button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-
-.pubs { padding: 0; }
-.pubs[data-show="selected"] .not-selected { display: none; }
-.pub { display: flex; gap: 4%; align-items: flex-start; padding: 16px 2.5%; }
-.pub.highlight { background: #ffffd0; }
-.pub-img { flex: 0 0 32%; padding-top: 2px; }
-.pub-img > img { width: 100%; display: block; border-radius: 4px; }
-
-/* optional video/image tiles in the thumbnail column */
-.media-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 4px; }
-.media-cell { position: relative; margin: 0; border-radius: 4px; overflow: hidden; background: #f2f2f2; }
-.media-cell.wide { grid-column: 1 / -1; }
-.media-cell img { display: block; width: 100%; height: auto; }
-.media-cell video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.media-cell figcaption {
-  position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; border-radius: 3px;
-  font-size: 11px; line-height: 1.35; color: #fff; background: rgba(0, 0, 0, .55); pointer-events: none;
+/* Small sans-serif, used for every label, date and piece of metadata. */
+.role, .links, h2, .when, .year, .venue, .acts, .legend, footer, .filter, .tldr b{
+  font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-.pub-text { flex: 1; min-width: 0; }
-.papertitle { font-weight: 700; }
-.award { color: #d0021b; font-weight: 700; }
-.award a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.status { color: #777; }
-
-.linklike { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
-.linklike:hover, .linklike:focus { color: var(--link-hover); }
-.linklike[aria-expanded="true"] { color: var(--link-hover); }
-
-.abstract {
-  margin-top: 10px;
-  background: #fdfdfd;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 4px 4px 0;
-  font-size: 13px;
-  line-height: 1.6;
+/* ------------------------------- masthead ------------------------------- */
+.mast{ display:flex; align-items:center; gap:26px; margin-bottom:38px }
+.mast img{
+  width:92px; height:92px; border-radius:50%; object-fit:cover;
+  flex:none; background:#efece6; filter:grayscale(.15);
 }
-.tldr { background: #f0f7f0; padding: 10px 14px; }
-.abstract-body { padding: 10px 14px; color: #333; }
+h1{
+  font-size:40px; font-weight:400; color:var(--ink);
+  letter-spacing:-.018em; line-height:1.1; margin:0 0 7px;
+}
+.role{
+  font-size:13px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--muted); margin:0;
+}
+.role a{ color:var(--muted); text-decoration-color:rgba(138,132,124,.45) }
+.role a:hover{ color:var(--accent); text-decoration-color:var(--accent) }
 
-.more-scholar { margin: 0; }
+/* --------------------------- links (pipe row) --------------------------- */
+.links{
+  font-size:13.5px; margin:30px 0 0; padding-top:22px;
+  border-top:1px solid var(--hair);
+  display:flex; flex-wrap:wrap; gap:6px 0;
+}
+/* padding/margin sit on the right only, so a wrapped second row still
+   starts flush with the left margin instead of hanging indented. */
+.links a{
+  text-decoration:none; color:var(--body);
+  padding-right:13px; margin-right:13px; border-right:1px solid var(--hair);
+}
+.links a:last-child{ padding-right:0; margin-right:0; border-right:0 }
+.links a:hover{ color:var(--accent) }
 
-footer { text-align: right; font-size: 12px; color: #777; padding: 24px 2.5% 32px; }
+/* ------------------------------- sections ------------------------------- */
+section{ margin-top:54px }
+h2{
+  font-size:11px; font-weight:600; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 4px;
+}
+.rule{ border:0; border-top:1px solid var(--hair); margin:0 0 20px }
+.head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px }
 
-@media (max-width: 640px) {
-  .intro { flex-direction: column-reverse; }
-  .intro-photo { width: 55%; max-width: 220px; }
-  .pub { flex-direction: column; }
-  .pub-img { flex-basis: auto; width: 100%; }
-  .pub-img > img, .media-grid { max-width: 420px; margin: 0 auto 8px; }
+/* ----------------------- dated rows (news, teaching) -------------------- */
+.ni{ display:grid; grid-template-columns:92px 1fr; gap:16px; padding:11px 0; font-size:16px }
+.ni + .ni{ border-top:1px solid var(--hair2) }
+.when{
+  font-size:12.5px; color:var(--muted); letter-spacing:.02em;
+  padding-top:4px; font-variant-numeric:tabular-nums;
+}
+
+/* -------------------------- Selected / All filter ----------------------- */
+.filter{ font-size:12px; letter-spacing:.06em; text-transform:uppercase; display:inline-flex; gap:16px }
+.filter button{
+  font:inherit; border:0; background:none; cursor:pointer; padding:0 0 3px;
+  color:var(--muted); border-bottom:1.5px solid transparent;
+}
+.filter button:hover{ color:var(--ink) }
+.filter button[aria-pressed="true"]{ color:var(--ink); border-bottom-color:var(--accent) }
+
+/* ----------------------------- publications ----------------------------- */
+.pubs[data-show="selected"] .not-selected{ display:none }
+
+.pub{ display:grid; grid-template-columns:92px 1fr; gap:16px; padding:19px 0 }
+.pub + .pub{ border-top:1px solid var(--hair2) }
+.year{ font-size:12.5px; color:var(--muted); padding-top:4px; font-variant-numeric:tabular-nums }
+
+.ptitle{
+  font-size:17.5px; color:var(--ink); font-weight:600; line-height:1.4;
+  display:block; text-decoration:none;
+}
+a.ptitle:hover{ color:var(--accent) }
+.authors{ font-size:15.5px; margin:5px 0 0 }
+.venue{ font-size:13px; color:var(--muted); margin:4px 0 0; font-style:normal }
+.award{ color:var(--accent); font-weight:600 }
+
+.acts{ font-size:13px; margin-top:10px; color:var(--hair) }
+.acts a{ text-decoration:none; color:var(--accent) }
+.acts a:hover{ text-decoration:underline; text-underline-offset:2px }
+.linklike{
+  font:inherit; font-family:Inter, sans-serif; font-size:13px;
+  color:var(--accent); background:none; border:0; padding:0; cursor:pointer;
+}
+.linklike:hover{ text-decoration:underline; text-underline-offset:2px }
+
+.abstract{
+  margin-top:14px; padding-left:17px; border-left:2px solid #e8ddd4;
+  font-size:15px; line-height:1.65;
+}
+.tldr{ color:var(--ink) }
+.tldr b{
+  font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); display:block; margin-bottom:3px; font-weight:600;
+}
+.abstract-body{ margin-top:10px; color:var(--body) }
+
+.legend{ font-size:12px; color:var(--muted); margin:18px 0 0 }
+
+/* --------- optional teaser column: <article class="pub has-media"> ------- */
+.pub.has-media{ grid-template-columns:92px 132px 1fr }
+.pub.has-media .media{ padding-top:4px }
+.teaser{
+  width:100%; aspect-ratio:3/2; object-fit:cover; display:block;
+  border-radius:3px; border:1px solid var(--hair); background:#f3efe8;
+}
+.media-grid{ display:grid; grid-template-columns:repeat(var(--cols,2), minmax(0,1fr)); gap:3px }
+.media-cell{ position:relative; margin:0; border-radius:3px; overflow:hidden; background:#f3efe8 }
+.media-cell.wide{ grid-column:1 / -1 }
+.media-cell img{ display:block; width:100%; height:auto }
+.media-cell video{
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  object-fit:cover; display:block;
+}
+.media-cell figcaption{
+  position:absolute; left:3px; bottom:3px; padding:1px 6px; border-radius:2px;
+  font-family:Inter, sans-serif; font-size:10px; line-height:1.4;
+  color:#fff; background:rgba(28,26,23,.6); pointer-events:none;
+}
+
+/* -------------------------------- footer -------------------------------- */
+footer{
+  margin-top:64px; padding-top:22px; border-top:1px solid var(--hair);
+  font-size:12.5px; color:var(--muted);
+}
+
+/* -------------------------------- mobile -------------------------------- */
+@media (max-width:560px){
+  body{ font-size:16px }
+  .page{ padding:46px 22px 64px }
+  h1{ font-size:32px }
+  .mast{ gap:18px }
+  .mast img{ width:74px; height:74px }
+  .ni, .pub, .pub.has-media{ grid-template-columns:1fr; gap:3px }
+  .when, .year{ padding-top:0 }
+  .pub.has-media .media{ margin-top:10px; max-width:280px }
+  .head{ flex-direction:column; align-items:flex-start; gap:8px }
+}
+
+/* --------------------- print: a clean one-page handout ------------------- */
+@media print{
+  body{ background:#fff; font-size:11pt }
+  .page{ max-width:none; padding:0 }
+  .filter, .links{ display:none }
+  .pubs[data-show="selected"] .not-selected{ display:grid }   /* print everything */
+  .abstract[hidden]{ display:none }
+  a{ color:var(--ink); text-decoration:none }
+  .pub, .ni{ break-inside:avoid }
 }
