@@ -131,11 +131,13 @@ a.ptitle:hover{ color:var(--accent) }
   color:var(--accent); display:block; margin-bottom:3px; font-weight:600;
 }
 .abstract-body{ margin-top:10px; color:var(--body) }
+/* beside a media column, the opened abstract runs under both media and text */
+.pub.has-media > .abstract{ grid-column:2 / -1; margin-top:0 }
 
 .legend{ font-size:12px; color:var(--muted); margin:18px 0 0 }
 
 /* --------- optional teaser column: <article class="pub has-media"> ------- */
-.pub.has-media{ grid-template-columns:92px 132px 1fr }
+.pub.has-media{ grid-template-columns:92px var(--media-w,132px) 1fr }
 .pub.has-media .media{ padding-top:4px }
 .teaser{
   width:100%; aspect-ratio:3/2; object-fit:cover; display:block;
@@ -171,6 +173,7 @@ footer{
   .ni, .pub, .pub.has-media{ grid-template-columns:1fr; gap:3px }
   .when, .year{ padding-top:0 }
   .pub.has-media .media{ margin-top:10px; max-width:280px }
+  .pub.has-media > .abstract{ grid-column:1 / -1; margin-top:10px }
   .head{ flex-direction:column; align-items:flex-start; gap:8px }
 }
 

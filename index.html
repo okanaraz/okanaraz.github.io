@@ -97,15 +97,77 @@
 
     <div class="pubs">
 
-      <article class="pub">
+      <article class="pub has-media" style="--media-w:200px">
         <span class="year">2027</span>
+        <div class="media">
+          <div class="media-grid" style="--cols:3">
+            <figure class="media-cell wide" style="aspect-ratio:1808/528">
+              <video data-autoplay muted loop playsinline preload="none" poster="assets/pubs/valp/concept.jpg"
+                     aria-label="How VALP plans: the high-level policy picks a goal, the planner rolls out the world model toward it">
+                <source src="assets/pubs/valp/concept.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure class="media-cell" style="aspect-ratio:1">
+              <video data-autoplay muted loop playsinline preload="none" poster="assets/pubs/valp/pusht.jpg"
+                     aria-label="VALP-WM pushing the T block into place">
+                <source src="assets/pubs/valp/pusht.mp4" type="video/mp4">
+              </video>
+              <figcaption>PushT</figcaption>
+            </figure>
+            <figure class="media-cell" style="aspect-ratio:1">
+              <video data-autoplay muted loop playsinline preload="none" poster="assets/pubs/valp/antmaze.jpg"
+                     aria-label="VALP ant reaching the goal of the large AntMaze">
+                <source src="assets/pubs/valp/antmaze.mp4" type="video/mp4">
+              </video>
+              <figcaption>AntMaze</figcaption>
+            </figure>
+            <figure class="media-cell" style="aspect-ratio:1">
+              <video data-autoplay muted loop playsinline preload="none" poster="assets/pubs/valp/antfall.jpg"
+                     aria-label="VALP ant pushing the block into the chasm and crossing to the goal in AntFall">
+                <source src="assets/pubs/valp/antfall.mp4" type="video/mp4">
+              </video>
+              <figcaption>AntFall</figcaption>
+            </figure>
+          </div>
+        </div>
         <div>
-          <span class="ptitle">Planning with Value-Aware Learned Goals for Hierarchical Reinforcement Learning</span>
-          <p class="authors"><strong>M. Okan Araz</strong>,
-            <a href="https://haldunbalim.github.io">Haldun Balim</a>,
+          <a class="ptitle" href="https://okanaraz.github.io/VALP/">Planning with Value-Aware Learned Goals for Hierarchical Reinforcement Learning</a>
+          <p class="authors"><strong>M. Okan Araz</strong>*,
+            <a href="https://haldunbalim.github.io">Haldun Balim</a>*,
             <a href="https://nali.seas.harvard.edu">Na Li</a></p>
-          <p class="venue">Under review at ICLR</p>
-          <!-- TODO once public: <div class="acts"><a href="">Paper</a> &middot; <a href="">Code</a></div> -->
+          <p class="venue">International Conference on Learning Representations (ICLR), 2027</p>
+          <div class="acts">
+            <button type="button" class="linklike" aria-expanded="false" aria-controls="abs-valp">abstract</button>
+            &middot; <a href="https://okanaraz.github.io/VALP/">project page</a>
+            &middot; <a href="https://github.com/okanaraz/VALP/tree/webpage">code</a>
+            &middot; <a href="https://huggingface.co/okanaraz/VALP">models</a>
+          </div>
+        </div>
+        <div class="abstract" id="abs-valp" hidden>
+          <p class="tldr"><b>TL;DR</b>A high-level RL policy sets goals in a learned value-aware latent space,
+            and a model-predictive planner reaches them through a learned latent world model, so the
+            hierarchy needs no low-level policy.</p>
+          <p class="abstract-body">
+            Hierarchical reinforcement learning (HRL) decomposes long-horizon decision
+            making across temporal scales, with a high-level policy periodically specifying
+            goals and a low-level controller realizing them through primitive actions.
+            Departing from the conventional use of learned goal-conditioned policies for
+            low-level control, we introduce Value-Aware Latent-Space Planning (VALP), a
+            novel low-level policy-free framework that combines reinforcement learning for
+            strategic decision making with world model-based planning for closed-loop
+            control. VALP learns a compact, value-aware latent space that preserves
+            task-relevant information, in which a high-level policy specifies temporally
+            extended abstract goals, while a model-predictive planner directly synthesizes
+            primitive actions by planning through a learned latent world model toward these
+            objectives. By coupling value-based representation learning and model-based
+            planning, VALP separates learning task-relevant objectives for long-horizon
+            decision making from their realization through short-horizon control. VALP
+            significantly outperforms state-of-the-art HRL methods on long-horizon control
+            tasks. Our findings highlight the importance of a task-relevant communication
+            interface for hierarchical control and demonstrate how reinforcement learning
+            for long-horizon decision making can be effectively combined with world
+            model-based control for goal realization.
+          </p>
         </div>
       </article>
 
@@ -153,9 +215,10 @@
       </article>
 
     </div>
+    <p class="legend">* Equal contribution</p>
   </section>
 
-  <footer>Last updated November 2026.</footer>
+  <footer>Last updated December 2026.</footer>
 </div>
 
 <script>

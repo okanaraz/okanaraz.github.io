@@ -40,6 +40,12 @@ sips -Z 600 assets/img/profile.jpg
 
 **Printing** — a print stylesheet drops the link row, so `Cmd-P` gives a clean handout.
 
-The stylesheet also supports optional teaser images and looping video clips beside a
-paper (`.has-media`, `.media-grid`), and an expandable abstract per paper
-(`.linklike` + `.abstract`). Neither is in use on the page right now.
+A paper can carry teaser media and an expandable abstract, as the VALP entry does:
+`<article class="pub has-media" style="--media-w:200px">` adds a media column (132px
+unless `--media-w` says otherwise) holding a `.media-grid` (`--cols` per row; a
+`.media-cell.wide` spans the row) of `<video data-autoplay muted loop playsinline>`
+clips with posters, which play only while on screen. Give each cell its `aspect-ratio`
+inline. The abstract is a `.linklike` button whose `aria-controls` names an
+`.abstract` block (`.tldr` + `.abstract-body`), placed after the text column so it opens
+under both columns. Media live in `assets/pubs/<paper>/`; keep clips small (H.264,
+no audio, ~240px squares).
