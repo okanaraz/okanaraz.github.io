@@ -46,6 +46,6 @@ unless `--media-w` says otherwise) holding a `.media-grid` (`--cols` per row; a
 `.media-cell.wide` spans the row) of `<video data-autoplay muted loop playsinline>`
 clips with posters, which play only while on screen. Give each cell its `aspect-ratio`
 inline. The abstract is a `.linklike` button whose `aria-controls` names an
-`.abstract` block (`.tldr` + `.abstract-body`), placed after the text column so it opens
+`.abstract` block (`.abstract-body`, optionally preceded by a `.tldr`), placed after the text column so it opens
 under both columns. Media live in `assets/pubs/<paper>/`; keep clips small (H.264,
 no audio, ~240px squares).

@@ -131,6 +131,7 @@ a.ptitle:hover{ color:var(--accent) }
   color:var(--accent); display:block; margin-bottom:3px; font-weight:600;
 }
 .abstract-body{ margin-top:10px; color:var(--body) }
+.abstract-body:first-child{ margin-top:0 }
 /* beside a media column, the opened abstract runs under both media and text */
 .pub.has-media > .abstract{ grid-column:2 / -1; margin-top:0 }
 
