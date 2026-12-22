@@ -46,7 +46,7 @@ strong{ color:var(--ink); font-weight:600 }
 ::selection{ background:rgba(166,71,46,.16) }
 
 /* Small sans-serif, used for every label, date and piece of metadata. */
-.role, .links, h2, .when, .year, .venue, .acts, .legend, footer, .tldr b{
+.role, .links, h2, .when, .year, .venue, .acts, footer, .tldr b{
   font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
@@ -134,8 +134,6 @@ a.ptitle:hover{ color:var(--accent) }
 .abstract-body:first-child{ margin-top:0 }
 /* beside a media column, the opened abstract runs under both media and text */
 .pub.has-media > .abstract{ grid-column:2 / -1; margin-top:0 }
-
-.legend{ font-size:12px; color:var(--muted); margin:18px 0 0 }
 
 /* --------- optional teaser column: <article class="pub has-media"> ------- */
 .pub.has-media{ grid-template-columns:92px var(--media-w,132px) 1fr }
